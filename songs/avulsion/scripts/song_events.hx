@@ -14,6 +14,8 @@ var normalStrumPoses:Array<Array<Array<Int>>> = [];
 var arrowSine:Bool = false;
 
 var camPaps:FlxCamera;
+var shaderPaps:CustomShader;
+
 public var screenVignette2:CustomShader;
 
 function postCreate() {
@@ -66,6 +68,12 @@ function postCreate() {
     gf.cameras = [camPaps];
     camPaps.visible = false;
 
+    shaderPaps = new CustomShader("avulsion_dark");
+    shaderPaps.darken = false;
+    shaderPaps.a = 1;
+    if (Options.gameplayShaders)
+        gf.shader = shaderPaps;
+
     screenVignette2 = new CustomShader("coloredVignette_clip");
     screenVignette2.strength = 1.2;
     screenVignette2.amount = 1.2;
@@ -89,7 +97,6 @@ function postCreate() {
 
         camPaps.addShader(screenVignette2);
     }
-    spawnPapsTrail(gf);
 }
 
 var drainAmount:Float = .3;
@@ -166,15 +173,10 @@ function stepHit(step:Int) {
             stage.getSprite("bg_light3").visible = false;*/
 
             dust.BRIGHT = 0;
-            //papsTrails[0].visible = false;
-            gf.script.set("enabledTrails", false);
-            for (trail in gf.script.get("papsTrails")) {
-                gf.script.get("papsTrails").remove(trail);
-                trail = null;
-            }
 
         case 1812:
-            gf.color = 0xFF9E7E7E;
+            Options.gameplayShaders ? shaderPaps.darken = true : gf.color = 0xFF976D6D;
+            
             camGame.visible = true;
             camPaps.removeShader(bloom);
 
@@ -186,6 +188,7 @@ function stepHit(step:Int) {
 
             stage.getSprite("dtOVER").alpha = 0.45;
 
+
             eyeItensity = 0.6;
             /*stage.getSprite("bg_main").visible = true;
             stage.getSprite("bg_end").visible = true;
@@ -195,10 +198,8 @@ function stepHit(step:Int) {
             stage.getSprite("bg_light3").visible = true;*/
             dust.BRIGHT = 1;
 
-            //papsTrails[0].visible = true;
-            gf.script.set("enabledTrails", true);
-
         case 2084: 
+            player.ghostTapping = true;
             FlxG.camera.shake(0.01, 0.2);
             FlxTween.tween(gf, {alpha: 0}, (Conductor.stepCrochet / 1000) * 4, {ease: FlxEase.quadOut});
             FlxTween.num(0, 1, (Conductor.stepCrochet / 1000) * 8, {ease: FlxEase.quadOut}, (val:Float) -> {
@@ -206,7 +207,6 @@ function stepHit(step:Int) {
                 stage.getSprite("g_OVER").alpha = 0.05 - (0.95 * val);
                 eyeItensity = 0.6 + (0.4 * val);
             });
-            clearTrails();
         case 2109: 
             hurtColor = 0xFFFF0000;
             if (Options.gameplayShaders) dustiniconP1.shader.color = [1., 0., 0.];
@@ -276,6 +276,7 @@ function update(elapsed:Float) {
     //gf.visible = 1;
     //camPaps.visible = 1;
     //camPaps.alpha = 1;
+    shaderPaps.a = gf.alpha;
     tottalTimer += elapsed;
     __coolTimer += elapsed;
     oldstatic.time = tottalTimer;
@@ -303,13 +304,6 @@ function update(elapsed:Float) {
         dad24FPS.y = (1100 + bobY*.4);
     }
 
-    for (paptrail in papsTrails) {
-        for (i => trail in paptrail.members) {
-            var scale = FlxMath.bound(2.2 + .1 + (.1 * FlxMath.fastSin(__coolTimer + (i * FlxG.random.float((Conductor.stepCrochet / 1000) * 0.5, (Conductor.stepCrochet / 1000) * 1.2)))), 0.9, 999);
-            trail.scale.set(scale, scale);
-        }
-    }
-
     camPaps.scroll = FlxG.camera.scroll;
     camPaps.zoom = FlxG.camera.zoom;
     // camPaps.angle = FlxG.camera.angle;
@@ -329,7 +323,7 @@ function update(elapsed:Float) {
 }
 
 function lyrics() {
-    spawnPapsTrail(gf);
+    //spawnPapsTrail(gf);
     FlxTween.tween(gf, {alpha: 1}, (Conductor.stepCrochet / 1000) * 12, {ease: FlxEase.quadOut});
     lock24FPS = [];
     dad24FPS = {sprite: gf, x: 1780, y: 1100, anim: gf.animation.name}
@@ -417,37 +411,4 @@ function onGameOver(_) {
             FlxG.switchState(new ModState("EndingCredits", "secret"));
         });
     });
-}
-
-/*function draw() {
-    for (trail in papsTrails) {
-        for (limb in trail.limb_instance) {
-            @:privateAccess {
-            dad.atlasAnim.parseElement(limb, 0, new FlxMatrix(), dad.colorTransform, dad.blend, true);
-            }
-        }
-    }
-}*/
-
-class AtlasTrail extends FlxTrail {
-
-    private var _l:Int = -5;
-    public var limb_instance:Array<FlxElement> = [];
-
-    override public function update(elapsed:Float) {
-        super.update(elapsed);
-        if (_l != (_l = members.length)) {
-            for(i in members) {
-                trace('oh');
-                if (i.animateAtlas == null && target.animateAtlas != null) {
-                    limb_instance.push(target.animateAtlas.anim.cutInstance);
-                }
-            }
-        }
-    }
-
-    override public function draw() {
-        trace(',y');
-        return super.draw();
-    }
 }

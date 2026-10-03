@@ -22,9 +22,11 @@ function postCreate() {
         if (FlxG.save.data.static) 
             for (cam in [FlxG.camera, camHUD, camCharacters, camForeground]) cam.addShader(oldstatic);
 
-        pixel = new CustomShader("pixel");
-        pixel.blockSize = 5.0;
-        pixel.res = [FlxG.width, FlxG.height];
+        if (FlxG.save.data.pixel) {
+            pixel = new CustomShader("pixel");
+            pixel.blockSize = 5.0;
+            pixel.res = [FlxG.width, FlxG.height];
+        }
     }
 
     flickerSprite = new FunkinSprite().makeSolid(FlxG.width, FlxG.height, 0xFF000000);
@@ -195,8 +197,7 @@ function stepHit(step:Int) {
         case 1168:
             strumLines.members[0].notes.forEach((note:Note) -> {note.visible = false;});
             if (Options.gameplayShaders && pixel != null && FlxG.save.data.pixel) {
-                if (Options.gameplayShaders) 
-                    for (cam in [FlxG.camera, camCharacters, camForeground]) cam.addShader(pixel);
+                for (cam in [FlxG.camera, camCharacters, camForeground]) cam.addShader(pixel);
 
                 FlxTween.num(1, 16, (Conductor.stepCrochet / 1000) * 8, {ease: FlxEase.circOut}, (val:Float) -> {pixel.blockSize = val;});
             }
@@ -216,9 +217,9 @@ function stepHit(step:Int) {
 
             strumLines.members[0].notes.forEach((note:Note) -> {note.visible = true;});
             FlxTween.num(32, 1, (Conductor.stepCrochet / 1000) * 24, {ease: FlxEase.circOut, onComplete: (_) -> {
-                if (Options.gameplayShaders && FlxG.save.data.pixel) camHUD.addShader(pixel);
-                for (cam in [camCharacters, camForeground]) cam.removeShader(pixel);
-            }}, (val:Float) -> {pixel.blockSize = val;});
+                if (Options.gameplayShaders && FlxG.save.data.pixel)
+                    for (cam in [camCharacters, camForeground, camHUD]) cam.removeShader(pixel);
+            }}, (val:Float) -> {if (Options.gameplayShaders && FlxG.save.data.pixel) pixel.blockSize = val;});
 
             FlxTween.cancelTweensOf(camGame);
             camGame.angle = 0; 
@@ -339,12 +340,15 @@ function stepHit(step:Int) {
             FlxTween.num(1.3, .4, (Conductor.stepCrochet / 1000) * 8, {ease: FlxEase.quadOut}, (val:Float) -> {bloom_new.brightness = val;});
             FlxTween.num(32, 15, (Conductor.stepCrochet / 1000) * 8, {ease: FlxEase.quadOut}, (val:Float) -> {bloom_new.size = val;});
         case 2128:
-            camHUD2.removeShader(screenVignette);
-            camHUD.removeShader(snowShader2);
 
             if (Options.gameplayShaders) {
+
+                camHUD2.removeShader(screenVignette);
+                camHUD.removeShader(snowShader2);
+
                 camForeground.addShader(screenVignette);
-                camCharacters.addShader(snowShader2);
+                if (FlxG.save.data.particles)
+                    camCharacters.addShader(snowShader2);
             }
 
             snowShader2.snowMelts = true;

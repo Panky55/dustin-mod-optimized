@@ -1,6 +1,5 @@
 //
 public var tvScreen:FlxCamera;
-var fakeTV:FlxSprite;
 
 var tvPosition:FlxPoint = null;
 var tvSize:FlxPoint = null;
@@ -101,8 +100,8 @@ function update(elapsed:Float) {
 }
 
 function scaleTVToWorld() {
-    pointToScreenPosition(tvWorldPosition, FlxG.camera, tvPosition);
-    pointToScreenPosition(tvSizeWorld, FlxG.camera, tvSize);
+    CoolUtil.pointToScreenPosition(tvWorldPosition, FlxG.camera, tvPosition);
+    CoolUtil.pointToScreenPosition(tvSizeWorld, FlxG.camera, tvSize);
 
     var tvScale:Float =  (tvSize.x - tvPosition.x) / (tvSizeWorld.x - tvWorldPosition.x);
     tvScreen.x = tvPosition.x; tvScreen.y = tvPosition.y;
@@ -161,12 +160,10 @@ function draw(_) {
 
     for (member in members) {
         if (Std.isOfType(member, FlxSprite) && member.camera == FlxG.camera) {
-            if (member.isOnScreen == null)
+            if (member.isOnScreen == null || member.velocity == null)
                 continue;
             var oldCameras = member.cameras;
-
             if (member.alpha == 0 || !member.visible || member._frame?.type == 2) continue;
-
             if (!member.isOnScreen(tvScreen)) continue;
 
             if (member.isSimpleRender(tvScreen)) 
@@ -181,28 +178,6 @@ function destroy() {
     tvPosition.put();
     tvWorldPosition.put();
 }
-
-// TODO: from CNE dev, replace pointToScreenPosition with CoolUtil.pointToScreenPosition whenever it comes out -lunar
-function pointToScreenPosition(object:FlxPoint, ?camera:FlxCamera, ?result:FlxPoint) {
-    if (result == null)
-        result = FlxPoint.get();
-    if (camera == null)
-        camera = FlxG.camera;
-
-    result.set(object.x, object.y);
-    result.x = (((result.x - camera.scroll.x) * camera.zoom) - ((camera.width * 0.5) * (camera.zoom - camera.initialZoom)));
-    result.y = (((result.y - camera.scroll.y) * camera.zoom) - ((camera.height * 0.5) * (camera.zoom - camera.initialZoom)));
-
-    object.putWeak();
-    return result;
-}
-
-/**
-    fakeTV = new FlxSprite().makeSolid(1, 1, 0xFFDC19EA);
-    fakeTV.scale.set(1800, 1000); fakeTV.updateHitbox();
-    fakeTV.setPosition(boyfriend.x-660, boyfriend.y-650);
-    add(fakeTV); fakeTV.visible = false;
- */
 
 function toggleTv(tv:String) {
     var enable:Int = -1;

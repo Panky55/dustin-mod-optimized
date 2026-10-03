@@ -1,0 +1,1 @@
+function stepHit(step:Int) if (step == 2419) camGame.visible = false;

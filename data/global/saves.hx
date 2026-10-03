@@ -25,7 +25,9 @@ static var dustinShop:Map<String, Dynamic> = ["cds" => [], "keys" => [], "bought
 
 static function load_save() {
     // cuz only windows users had the old build accessible, if someone used a compatibility layer it was inside another path anyways, also this potentially crashes in mac, soo  - Nex
+
     #if windows
+    FlxG.save.data.dustinMigratedV3 ??= false;
     migrate_save();
     #end
     FlxG.save.data.dustinBoughtStuff ??= [];
@@ -40,8 +42,6 @@ static function load_save() {
     FlxG.save.data.strumOverlay ??= 0;
 
     FlxG.save.data.antiFlash ??= false;
-
-    FlxG.save.data.dustinMigratedV2 ??= false;
 
     load_shaders_data();
 
@@ -116,11 +116,8 @@ static function load_shop_data() {
             for (week in weeks.weeks) {
                 if (weekProgression.contains(week.id.split("-")[0]))
                     continue;
-                //trace(week.songs[0].name);
-                if (FunkinSave.getSongHighscore(week.songs[0].name, "hard").score > 0) {
-                    //trace('yeah I played ' + week.id.split("-")[0]);
-                    weekProgression.push(week.id.split("-")[0]);
-                }// else trace('I did not fucking play ' + week.id.split("-")[0]);
+                else if (FunkinSave.getSongHighscore(week.songs[0].name, "hard").score > 0)
+                    weekProgression.push(week.id.split("-")[0]); // this has been played
             }
 
             for(key in raw.keys) {
@@ -179,15 +176,15 @@ static function load_shop_data() {
                     boughtAll = false;
             }
             dustinShop["boughtAll"] = boughtAll;
-            //trace(boughtAll);
         } catch (e:Dynamic) {trace('INVALID JSON PARSING : ' + e);}
     }
 }
 
 static function migrate_save() {
-    if (!FlxG.save.data.dustinMigratedV2 || FlxG.save.data.dustinMigratedV2 == null) {
-        FlxG.save.data.dustinMigratedV2 = true;
-        trace("No Dustin' V2 PATCH save data found, checking for Dustin' V1 save data...");
+    if (!FlxG.save.data.dustinMigratedV3) {
+        FlxG.save.data.dustinMigratedV3 = true;
+        trace("No Dustin' v1.2 PATCH save data found, checking for Dustin' V1 save data...");
+
         var save2:FlxSave = new FlxSave();
         save2.bind("dustin", "ChezzarCat");
 
@@ -195,12 +192,13 @@ static function migrate_save() {
         oldSave.bind("dustin", "Chezzar");
         if (oldSave.isEmpty())
              oldSave.bind("dustin", "ChezzarCat");
-        else if (save2.data.dustinCash != null) {
+        else if (save2.data.dustinCash != null)
             oldSave.data.dustinCash = save2.data.dustinCash;
-        }
+        else if (FlxG.save.data.dustinCash > 0)
+            oldSave.data.dustinCash = FlxG.save.data.dustinCash;
 
         if (!oldSave.isEmpty()) {
-            trace("Dustin' V1 save data found, migrating...");
+            trace("Dustin' v1.0 save data found, migrating...");
 
             // resetting the shaders cuz theres a whole new menu for that now  - Nex
             oldSave.data.bloom = null;
@@ -320,16 +318,17 @@ static function update_dustin_scores(newData, legacyData) {
     if (newData != null) {
         for (song in songsList) {
             var songData = FunkinSave.getSongHighscore(song, "hard");
-            var corrupted:Bool = songData != null && songData.date != null;
-            if (songData == null || corrupted) {     // new data doesn't hard a score, so the old one will fully replace
+            if (songData == null || songData.date == null) {     // new data doesn't hard a score, so the old one will fully replace
                 songData = soft_getSongHighscore(legacyData, song, "hard");
                 if (songData?.score != null) {
                     trace(song, songData.score);
+                    FunkinSave.highscores.remove(soft_getSongEntry(song, "hard", null, [], FunkinSave.getSongHighscore(song, "hard", null)));
                     FunkinSave.setSongHighscore(song, "hard", null, songData, true);
                 }
             } else {                                // comparing which score is higher
                 var oldSongData = soft_getSongHighscore(legacyData, song, "hard");
                 if (oldSongData != null && oldSongData.score > songData.score) {
+                    FunkinSave.highscores.remove(soft_getSongEntry(song, "hard", null, [], FunkinSave.getSongHighscore(song, "hard", null)));
                     FunkinSave.setSongHighscore(song, "hard", null, oldSongData, true);
                 }
             }
@@ -352,7 +351,7 @@ static function update_dustin_scores(newData, legacyData) {
 
 // support for softcoded maps
 
-function soft_getSongEntry(name:String, diff:String, ?variation:String, ?changes:Array<HighscoreChange>):HighscoreEntry
+static function soft_getSongEntry(name:String, diff:String, ?variation:String, ?changes:Array<HighscoreChange>):HighscoreEntry
 		return HighscoreEntry.HSongEntry(name.toLowerCase(), diff.toLowerCase(), variation, changes);
 
 function soft_safeGetHighscore(data, entry:HighscoreEntry) {

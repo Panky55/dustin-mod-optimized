@@ -125,7 +125,7 @@ function update(elapsed:Float) if (vid != null) {
     //vid.x = Main.scaleMode.offset.x;
     //vid.y = Main.scaleMode.offset.y;
 
-    if (vid != null && !vid.autoVolumeHandle) {
+    if (vid != null && vid.autoVolumeHandle == false) {
         var volume:Float = Math.floor(Math.pow(vid.getCalculatedVolume(), 0.333) * 100.0);
         if (vid.bitmap.volume != volume)
             vid.bitmap.volume = volume;

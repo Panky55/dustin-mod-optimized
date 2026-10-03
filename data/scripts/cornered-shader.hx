@@ -11,7 +11,7 @@ var snowRect:Array<Float> = [1000, 1220, 1500, 100];
 var isOn:Bool = false; 
 
 function postCreate() {
-    if(!Options.gameplayShaders) {
+    if(!Options.gameplayShaders || !FlxG.save.data.particles) {
         disableScript();
         return;
     }

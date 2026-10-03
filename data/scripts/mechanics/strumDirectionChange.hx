@@ -111,7 +111,8 @@ var _strumOffsetLerpX:Float;
 var _strumOffsetLerpY:Float;
 
 function tweenNotes() {
-    FlxG.sound.play(Paths.sound('undertale/snd_spearrise'), .3);
+    FlxG.sound.play(Paths.sound('undertale/snd_spearrise'), .5);
+    FlxG.sound.play(Paths.sound('undertale/snd_noise'), 0.45);
 
     if (negMultY == desiredMultY && strumOffsetLerp.y == strumOffset.y)
         return;
@@ -215,7 +216,9 @@ public function goDownScroll() {
 function pluSFX() {
     if (!FlxG.save.data.mechanics) return;
     // camHUD.shake(0.002, 0.3);
-    FlxG.sound.play(Paths.sound('undertale/snd_break2'), 1);
+    //FlxG.sound.play(Paths.sound('undertale/snd_impact'), 0.35);
+    FlxG.sound.play(Paths.sound('undertale/snd_hurt1'), 0.3);
+    //FlxG.sound.play(Paths.sound('undertale/snd_noise'), 0.85);
     //FlxG.sound.play(Paths.sound('undertale/snd_impact'), .6);
 }
 

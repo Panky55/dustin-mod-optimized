@@ -177,13 +177,16 @@ function update(elapsed:Float) {
 
                         if (!FileSystem.exists("dev.txt")) menu.members.shift();
 
-                        for (member in menu.members)
+                        for (member in menu.members) {
+                            if (member.__text.text == "Reset Save Data")
+                                member.__text.text = "True Reset";
                             if (member.rawText == "MiscOptions.resetSaveData-name") {
                                 member.selectCallback = () -> {
                                     persistentUpdate = false;
                                     openSubState(new ModSubState("options/ResetWarningSubState"));
                                 }
                             }
+                        }
                 }
                 for(member in menu.members) {
                     if(member.__text != null) {

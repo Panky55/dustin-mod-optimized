@@ -111,7 +111,7 @@ function doAttack() {
 
     desiredScale = 1; desiredY = 0;
 
-    FlxG.sound.play(Paths.sound("undertale/snd_b"), .3, false, null, true);
+    FlxG.sound.play(Paths.sound("undertale/snd_b"), .35, false, null, true);
 
     (new FlxTimer()).start(0.4, function (_) {
         target_choice.visible = true;
@@ -313,17 +313,17 @@ function update(elapsed:Float) {
 
         if (boyfriend.animation.frameIndex == 95 || boyfriend.animation.frameIndex == 96) {
             flickerSprite.alpha = 0.3;
-            FlxG.sound.play(Paths.sound("undertale/snd_noise"), .3, false, null, true, 1.3);
+            FlxG.sound.play(Paths.sound("undertale/snd_noise"), .25, false, null, true, 1.3);
         }
         if (boyfriend.animation.frameIndex == 97) {
             flickerSprite.alpha = 0;
             camOffX = 3260; camOffY = -140;
             camGame.followLerp = 1;
             zoomTimes = .7; zoomSpeeds = 6;
-            FlxG.sound.play(Paths.sound("undertale/snd_laz_c"), .9, false, null, true);
+            FlxG.sound.play(Paths.sound("undertale/snd_laz_c"), .8, false, null, true);
         }
         if (boyfriend.animation.frameIndex == 99) { // teleport to sans
-            FlxG.sound.play(Paths.sound("undertale/snd_noise"), .5, false, null, true);
+            FlxG.sound.play(Paths.sound("undertale/snd_noise"), .35, false, null, true);
             boyfriend.x = 4060; boyfriend.y = 2300;
         }
 
@@ -335,8 +335,8 @@ function update(elapsed:Float) {
             camGame.zoom += 0.35;
             chromWarp.distortion = .3;
             warp.distortion = .2;
-            FlxG.sound.play(Paths.sound("undertale/snd_damage_c"), .5, false, null, true);
-            FlxG.sound.play(Paths.sound("undertale/snd_break2"), .8, false, null, true);
+            FlxG.sound.play(Paths.sound("undertale/snd_damage_c"), .6, false, null, true);
+            FlxG.sound.play(Paths.sound("undertale/snd_break2"), .75, false, null, true);
             FlxG.camera.shake(0.08, .3);
         }
         if (boyfriend.animation.frameIndex == 110) {

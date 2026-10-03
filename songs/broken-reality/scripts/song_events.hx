@@ -66,6 +66,8 @@ function create() {
 
     insert(members.indexOf(stage.stageSprites["light"]), gradient);
     add(gradient);
+
+    player.ghostTapping = true;
 }
 
 function postCreate() {
@@ -243,6 +245,8 @@ function stepHit(step:Int) {
             showTitleCard();
         case 436:
             camZoomLerpMult = .65;
+        case 424:
+            player.ghostTapping = Options.ghostTapping;
         case 849:
             createDadClone(dadPos, 1.15);
         case 1664:
@@ -252,7 +256,7 @@ function stepHit(step:Int) {
             dadClone.visible = false;
 
             remove(dad);
-            insert(members.indexOf(stage.stageSprites["fg"]), dad);
+            insert(members.indexOf(stage.stageSprites["fg_right"]), dad);
 
             dustiniconP1.loadGraphicFromSprite(createHealthIcon(boyfriend.getIcon() + "-red", true));
             dustiniconP1.updateHitbox();
@@ -315,7 +319,7 @@ function stepHit(step:Int) {
             dust.BRIGHT = 10;
 
             remove(dad);
-            insert(members.indexOf(stage.stageSprites["fg"]), dad);
+            insert(members.indexOf(stage.stageSprites["fg_right"]), dad);
 
             resetColors();
 

@@ -1,26 +1,30 @@
-<?xml version='1.0' encoding='utf-8'?>
-<TextureAtlas imagePath="haunted_papyrus_stare.png"><SubTexture name="haunted_papyrus_stare idle0000" x="0" y="1305" width="1750" height="425" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0001" x="0" y="1305" width="1750" height="425" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0002" x="0" y="1305" width="1750" height="425" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0003" x="0" y="1305" width="1750" height="425" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0004" x="0" y="1305" width="1750" height="425" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0005" x="0" y="1305" width="1750" height="425" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0006" x="0" y="879" width="1750" height="426" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0007" x="0" y="879" width="1750" height="426" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0008" x="0" y="879" width="1750" height="426" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0009" x="0" y="879" width="1750" height="426" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0010" x="0" y="879" width="1750" height="426" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0011" x="0" y="879" width="1750" height="426" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0012" x="0" y="0" width="1750" height="452" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0013" x="0" y="0" width="1750" height="452" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0014" x="0" y="0" width="1750" height="452" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0015" x="0" y="0" width="1750" height="452" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0016" x="0" y="0" width="1750" height="452" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0017" x="0" y="0" width="1750" height="452" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0018" x="0" y="452" width="1750" height="427" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0019" x="0" y="452" width="1750" height="427" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0020" x="0" y="452" width="1750" height="427" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0021" x="0" y="452" width="1750" height="427" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0022" x="0" y="452" width="1750" height="427" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
-<SubTexture name="haunted_papyrus_stare idle0023" x="0" y="452" width="1750" height="427" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080" />
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Created with Tex-Packer-EX v0.7.1 https://kitzsh.github.io/tex-packer-ex
+-->
+<TextureAtlas imagePath="haunted_papyrus_stare.png" width="1760" height="1770">
+  <SubTexture name="haunted_papyrus_stare idle0000.png" x="5" y="1340"  width="1750" height="425" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0001.png" x="5" y="1340"  width="1750" height="425" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0002.png" x="5" y="1340"  width="1750" height="425" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0003.png" x="5" y="1340"  width="1750" height="425" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0004.png" x="5" y="1340"  width="1750" height="425" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0005.png" x="5" y="1340"  width="1750" height="425" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0006.png" x="5" y="904"  width="1750" height="426" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0007.png" x="5" y="904"  width="1750" height="426" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0008.png" x="5" y="904"  width="1750" height="426" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0009.png" x="5" y="904"  width="1750" height="426" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0010.png" x="5" y="904"  width="1750" height="426" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0011.png" x="5" y="904"  width="1750" height="426" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0012.png" x="5" y="5"  width="1750" height="452" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0013.png" x="5" y="5"  width="1750" height="452" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0014.png" x="5" y="5"  width="1750" height="452" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0015.png" x="5" y="5"  width="1750" height="452" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0016.png" x="5" y="5"  width="1750" height="452" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0017.png" x="5" y="5"  width="1750" height="452" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0018.png" x="5" y="467"  width="1750" height="427" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0019.png" x="5" y="467"  width="1750" height="427" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0020.png" x="5" y="467"  width="1750" height="427" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0021.png" x="5" y="467"  width="1750" height="427" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0022.png" x="5" y="467"  width="1750" height="427" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
+  <SubTexture name="haunted_papyrus_stare idle0023.png" x="5" y="467"  width="1750" height="427" frameX="-85" frameY="-10" frameWidth="1920" frameHeight="1080"/>
 </TextureAtlas>

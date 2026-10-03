@@ -84,7 +84,7 @@ function reset() {
     FunkinSave.flush();
 
     FlxG.save.erase();
-    FlxG.save.data.dustinMigratedV2 = true;
+    FlxG.save.data.dustinMigratedV3 = true;
     FlxG.save.data.dustinMigrated = true;
     FlxG.save.flush();
 

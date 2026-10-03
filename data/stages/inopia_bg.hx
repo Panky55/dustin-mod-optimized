@@ -65,7 +65,7 @@ function flipBF() {
     if (boyfriend.flipX == true) {
         boyfriend.flipX = false;
         boyfriend.x = boyfriendOGx;
-        dustiniconP2.loadGraphicFromSprite(createHealthIcon("inopia-sans", false));
+        dustiniconP2.loadGraphicFromSprite(createHealthIcon(dad.getIcon(), false));
         dustiniconP2.updateHitbox();
 
         if (Options.colorHealthBar && healthBarColors != null && dad.iconColor != null) {
@@ -76,7 +76,7 @@ function flipBF() {
         boyfriend.flipX = true;
         if (boyfriend.extra["flipOffset"] != null)
         boyfriend.x = boyfriendOGx + boyfriend.extra["flipOffset"];
-        dustiniconP2.loadGraphicFromSprite(createHealthIcon("inopia-paps", false));
+        dustiniconP2.loadGraphicFromSprite(createHealthIcon(gf.getIcon(), false));
         dustiniconP2.updateHitbox();
 
         if (Options.colorHealthBar && healthBarColors != null && gf.iconColor != null) {

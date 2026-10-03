@@ -92,7 +92,7 @@ function stepHit(step:Int) {
                 });
             });
         case 2281: // makes it where you can actually press space on beat now
-            if (!dodging) health = 0.05;
+            if (FlxG.save.data.mechanics && !dodging) health = 0.05;
             canDodge = false;
         case 2284:
             for (element in hudElements)

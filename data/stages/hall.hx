@@ -34,7 +34,8 @@ public function resetColors() {
 
     // shaders clash with the colors variable, so we have to remove it entirely for these sprites
     stage.stageSprites["ground"].shader = null;
-    stage.stageSprites["fg"].shader = null;
+    stage.stageSprites["fg_left"].shader = null;
+    stage.stageSprites["fg_right"].shader = null;
     if (Options.gameplayShaders && FlxG.save.data.godrays)
         lightShader.lightcol = [255., 241., 255.];
 }
@@ -71,7 +72,8 @@ public function changeColors(r:Float = -1, g:Float = -1, b:Float = -1, a:Float =
     colorShader.colors = [r,g,b,a];
 
     stage.stageSprites["ground"].shader = colorShader;
-    stage.stageSprites["fg"].shader = colorShader;
+    stage.stageSprites["fg_left"].shader = colorShader;
+    stage.stageSprites["fg_right"].shader = colorShader;
 
     if (Options.gameplayShaders && FlxG.save.data.godrays) {
         if (r == -1) r = 1;
@@ -126,7 +128,8 @@ function postCreate() {
 
     stage.stageSprites["back"].shader = colorShader;
     stage.stageSprites["ground"].color = 0xffb7ace4;
-    stage.stageSprites["fg"].color = 0xffb7ace4;
+    stage.stageSprites["fg_left"].color = 0xffb7ace4;
+    stage.stageSprites["fg_right"].color = 0xffb7ace4;
 
     lightShader = new CustomShader("light_preprocess");
     lightShader.threshold = .5;

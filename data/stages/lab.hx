@@ -79,6 +79,8 @@ function postCreate() {
         dad.shader = null;
         dad.color = FlxColor.BLACK;
         boyfriend.color = FlxColor.BLACK;
+        remove(dtOVER, true);
+        insert(members.indexOf(boyfriend) + 1, dtOVER);
     }
 
     if(Options.gameplayShaders && FlxG.save.data.bloom) {

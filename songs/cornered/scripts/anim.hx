@@ -1,4 +1,5 @@
 // Script by JOSE JUAN
+var finalHours:Bool = PlayState.variation == "final hours";
 
 var startPos:Array<Float> = [];
 var waveApplied:Bool = false;
@@ -11,13 +12,15 @@ function postCreate() {
 }
 
 function stepHit(curStep:Int) {
-    if (curStep == finalHours ? 1273 : 761) {
+    if (curStep == (finalHours ? 1273 : 761)) {
         waveApplied = true;
         waveSpeed = 2.0;
-    } else if (curStep == finalHours ? 1415 : 889) {
+    } else if (curStep == (finalHours ? 1415 : 889)) {
         waveSpeed = 6.0;
-    } else if (curStep == finalHours ? 1672 : 1107) {
+        trace('quick!');
+    } else if (curStep == (finalHours ? 1672 : 1107)) {
         waveApplied = false;
+        trace('fade!');
     }
 }
 
@@ -40,4 +43,3 @@ function update(elapsed:Float) {
         }
     }
 }
-

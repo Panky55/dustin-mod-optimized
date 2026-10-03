@@ -180,13 +180,13 @@ function stepHit(step:Int) {
 		case 56:
 			timing = 0.005;
 			fillColorBG = 0xff000000;
-			fillColor = 0xffff0000;
+			fillColor = 0xffdc0411;
 			blurIntensity = 0;
 		case 64:
 			showTitleCard();
     		FlxTween.num(snowSpeed, .6, (Conductor.stepCrochet / 1000) * 2, {ease: FlxEase.sineInOut}, (val:Float) -> {snowSpeed = val;});
 			timing = 0.0035;
-			fillColorBG = 0xffff0000;
+			fillColorBG = 0xffdc0411;
 			fillColor = 0xffffffff;
 		case 452 | 1024:
 			timing = 0.005;
@@ -198,13 +198,13 @@ function stepHit(step:Int) {
 		case 560 | 1136:
 			timing = 0.02;
 			fillColor = 0xffff3e3e;
-			fillColorBG = 0xffff0000;
+			fillColorBG = 0xffdc0411;
     		FlxTween.num(snowSpeed, .15, (Conductor.stepCrochet / 1000) * 2, {ease: FlxEase.sineInOut}, (val:Float) -> {snowSpeed = val;});
     		FlxTween.num(water.strength, 0, (Conductor.stepCrochet / 1000) * 8, {ease: FlxEase.sineInOut}, (val:Float) -> {water.strength = val;});
 			blurIntensity = 0;
 		case 570 | 1146:
 			timing = 0.015;
-			fillColor = 0xffff0000;
+			fillColor = 0xffdc0411;
 			fillColorBG = 0xff000000;
 		case 1148:
     		FlxTween.num(blurIntensity, 0.08, (Conductor.stepCrochet / 1000) * 3.5, {ease: FlxEase.quadOut}, (val:Float) -> {blurIntensity = val;});
@@ -245,8 +245,8 @@ function stepHit(step:Int) {
     		FlxTween.num(water.strength, 0, (Conductor.stepCrochet / 1000) * 2, {ease: FlxEase.sineInOut}, (val:Float) -> {water.strength = val;});
     		FlxTween.num(water2.strength, 0, (Conductor.stepCrochet / 1000) * 2, {ease: FlxEase.sineInOut}, (val:Float) -> {water2.strength = val;});
     		FlxTween.num(snowSpeed, .6, (Conductor.stepCrochet / 1000) * 2, {ease: FlxEase.sineInOut}, (val:Float) -> {snowSpeed = val;});
-			fillColor = (step == 832) ? 0xffffffff : 0xffff0000;
-			fillColorBG = 0xffff0000;
+			fillColor = (step == 832) ? 0xffffffff : 0xffdc0411;
+			fillColorBG = 0xffdc0411;
 			blurIntensity = 0;
 		case 1335:
 			fillColor = 0xffffffff;
@@ -276,13 +276,13 @@ function stepHit(step:Int) {
 		case 1744:
 			for (cam in [camCharacters, camHUD, camHUD2, camHUD3, camHUD4]) FlxG.cameras.remove(cam, false);
 			for (cam in [camCharacters, camHUD3, camHUD4, camHUD, camHUD2]) {FlxG.cameras.add(cam, cam == camGame);}
-			fillColorBG = 0xffff0000;
+			fillColorBG = 0xffdc0411;
 			fillColor = 0xffffffff;
 		case 1792:
 			timing = 0.015;
 			fillColorBG = 0xff6b002b;
 		case 1872:
-			fillColorBG = 0xffff0000;
+			fillColorBG = 0xffdc0411;
 		case 2000:
 			timing = 0.005;
 			fillColorBG = 0xff760000;
@@ -291,7 +291,7 @@ function stepHit(step:Int) {
 
 function beatHit(beat:Int) {
 	if(stage.getSprite("ASGOREOT").alpha == 0.7 && curBeat % 4 == 0 && curStep != 1468) {
-		fillColorBG = (curBeat % 8 == 0) ? 0xffff0088 : 0xffff0000;
+		fillColorBG = (curBeat % 8 == 0) ? 0xffff0088 : 0xffdc0411;
 		fillColor = (curBeat % 8 == 0) ? 0xffff98f0 : 0xffffffff;
 	}
 }

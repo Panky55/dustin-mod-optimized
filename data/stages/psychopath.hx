@@ -80,6 +80,12 @@ function postCreate() {
     road_3.visible = false;
     road_2.visible = false;
     road_1.visible = false;
+
+    dustiniconP1.onDraw = (spr) -> {
+        spr.x -= spr.width / 4;
+        spr.draw();
+        spr.x += spr.width / 4;
+    }
 }
 
 function stepHit(step:Int) {
@@ -94,6 +100,7 @@ function stepHit(step:Int) {
             backCam.bgColor = 0xFFFF0000;
 
         case 392:
+            dustiniconP1.onDraw = null;
             if (Options.gameplayShaders) boyfriend.color = 0xFFFFFFFF;
             else boyfriend.color = FlxColor.WHITE;
             BG.visible = true;
@@ -216,7 +223,8 @@ function stepHit(step:Int) {
             backCam.bgColor = 0xFFFF0000;
 
             bg_psycho.scale.set(6, 6);
-            bg_psycho.x = -900;
+            bg_psycho.x = -2500;
+            bg_psycho.x = -2400;
             bg_psycho.updateHitbox();
             dustiniconP2.visible = true;
 

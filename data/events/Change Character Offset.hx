@@ -32,7 +32,6 @@ function create() {
 
 function onEvent(eventEvent) {
     if (eventEvent.event.name == "Change Character Offset") {
-        trace(nullCheck.contains(eventEvent.event.params[1]));
         if (eventEvent.event.time <= 0 && !nullCheck.contains(eventEvent.event.params[1]))
             return;
         var params:Array = eventEvent.event.params;

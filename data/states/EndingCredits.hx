@@ -16,6 +16,7 @@ FULL_VOLUME = true;
 var script = importScript("data/scripts/skippableVideoUndertale");
 PlayState.isStoryMode = false;
 
+var video;
 var videoStarted:Bool = false;
 
 var lyrics:Array<Dynamic>;
@@ -37,7 +38,7 @@ var captionsFade:Bool = false;
 // I couldn't fit anyone new from special credits, I am sorry :(
 // hopefully this'll be fixed in another update
 var fakeCam:FlxCamera;
-var moveVel:Float = 0;
+var moveVel:Int = 0;
 var size:Float = 56;
 
 function create() {
@@ -71,16 +72,18 @@ function create() {
         fakeCam.bgColor = 0x00FF0000;
         FlxG.cameras.add(fakeCam, false);
         video = script.get("vid");
+        //var timeSkip:Float = 50 f* 1000;
+        //lateTimer = -timeSkip;
+        //video.bitmap.time = timeSkip;
 
         trace('start');
-        //var higgTxt = createText("HIGGAMEON", 350, 5);
         if (menuType == "genocide") {
             moveVel = -105;
             createText("HIGGAMEON", 833, 2600);
             createText("NexusVGM", 845, 3537);
-            createText("HIGGAMEON", 833, 9100);
-            createText("Ralty", 880, 9145);
-            createText("HeroEyad", 840, 9190);
+            createText("HIGGAMEON", 833, 9095);
+            createText("Ralty", 880, 9140);
+            createText("HeroEyad", 844, 9185);
         } else if (menuType == "secret") {
             fakeCam.y += 40;
             fakeCam.height -= 14;
@@ -97,12 +100,13 @@ function create() {
         } else if (menuType == "pacifist") {
             fakeCam.y += 28;
             fakeCam.height -= 57;
-            createText("HIGGAMEON", 905, 8476).velocity.y = -168;
-            createText("HIGGAMEON", 180, 4269).velocity.y = -65;
-            createText("NexusVGM", 190, 5085).velocity.y = -65;
-            createText("HIGGAMEON", 905, 22561 + 50).velocity.y = -220;
-            createText("Ralty", 955, 22601 + 50).velocity.y = -220;
-            createText("HeryEyad", 955, 22641 + 50).velocity.y = -220;
+            createText("HIGGAMEON", 905, 8476).ID = -168;
+            createText("HIGGAMEON", 165, 4269).ID = -65;
+            createText("NexusVGM", 190, 5085).ID = -65;
+            size = 44;
+            createText("HIGGAMEON", 922, 22561 + 50).ID = -220;
+            createText("Ralty", 965, 22601 + 50).ID = -220;
+            createText("HeryEyad", 940, 22641 + 50).ID = -220;
             moveVel = -220;
             //debugTxt = createText("HIGGAMEON", 905, 200);
             //debugTxt = createText("Ralty", 955, 200);
@@ -120,23 +124,21 @@ function create() {
 }
 
 function createText(string, x, y) {
-    var txt = new FunkinText(x, y, 0, string, 24, false);
+    var txt = new FunkinText(x, 0, 0, string, 24, false);
     txt.antialiasing = true;
     txt.moves = true;
-    txt.velocity.y = moveVel;
+    txt.ID = moveVel;
     txt.setFormat(Paths.font("8bit-jve.ttf"), size, 0xFFFFFFFF, 'center', FlxTextBorderStyle.NONE, FlxColor.BLACK);
     txt.camera = fakeCam;
     txt.angle = y;
     txt.onDraw = (spr) -> {
-        if (updatePos)
-            spr.angle = spr.y;
-        var _y = spr.y;
         var _angle = spr.angle;
+        if (updatePos)
+            spr.y = spr.angle + (timer * spr.ID);
+
         spr.angle = 0;
-        spr.y = _angle;
         spr.draw();
         spr.angle = _angle;
-        spr.y = _y;
 
     }
     return add(txt);
@@ -147,25 +149,19 @@ var updatePos:Bool = false;
 var fakeTextTimer:Float = -1;
 var timerStart:Bool = false;
 
+var textTimerStamp:Float = 0;
+
 function update(elapsed:Float) {
     if(videoStarted) {
-        /*if (debugTxt != null && !debugTxt.moves)
-            yPose -= (moveVel * elapsed);
-        if (FlxG.keys.justPressed.SPACE) {
-            debugTxt.moves = true;
-            trace(yPose);
-        }*/
-        if (timerStart)
-            if (fakeTextTimer != -1) {
-                fakeTextTimer += elapsed;
-                if (fakeTextTimer >= 1/24) {
-                    updatePos = true;
-                    fakeTextTimer = 0;
-                }
-            }
-        else timerStart = false;
+
+        timer = (Date.now().getTime() - startDate - lateTimer) / 1000;
+        if (Math.abs(timer - textTimerStamp) > (1/24)) {
+            textTimerStamp = timer;
+            updatePos = true;
+        }
+        
         if (lyrics != null) {
-            timer = (Date.now().getTime() - startDate - lateTimer) / 1000;
+
             var lyric = lyrics[0];
             if(lyric != null) {
                 if(timer >= lyric[0] && caption.text != "\\*\\ " + lyric[1]) {

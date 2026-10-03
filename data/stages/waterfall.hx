@@ -80,7 +80,6 @@ function update(elapsed:Float) {
     //trace(FlxG.camera.followLerp * 1000);
     heat?.time = (tottalTimer += elapsed);
     heat2?.time = (tottalTimer += elapsed);
-    bg_front.animation.pause();
 }
 
 // LUNAR PLS FIX THESE THEYRE MAKING THE RAM GO CRAZY:SOB:  - Nex

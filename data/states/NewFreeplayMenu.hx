@@ -11,9 +11,6 @@ import funkin.backend.MusicBeatState;
 
 using StringTools;
 
-import Date;
-var t = Date.now();
-
 var boxes:Array<Dynamic> = [];
 var portraits:Array<FunkinSprite> = [];
 var outlineSize:Float = 10;
@@ -36,13 +33,10 @@ var cds:Array<FunkinSprite> = [];
 
 var cdSpinSpeed:Float = 0;
 var spinningCD:FunkinSprite = null;
-var bg;
-var bgtv;
-var fg;
+var bg, bgtv, fg:FunkinSprite;
 
 var ink:FunkinSprite = null;
-var genocidesText:FunkinText = null;
-var nullObjectText:FunkinText = null;
+var genocidesText, nullObjectText:FunkinText = null;
 
 var seedeeznuts:FunkinSprite = new FunkinSprite(0, 0, Paths.image("menus/shop/cds_images/perseverance"));
 
@@ -60,15 +54,17 @@ var variants:Array<String> = ["Vanilla"];
 
 var warningHue:Float = 0;
 var variantBg:FlxSpriteGroup;
-var variantText:FlxText;
-var warningText:FlxText;
+var variantText, warningText:FlxText;
 var warningTextTrail:FlxTrail;
 
-var scoreText:FlxText;
-var scoreText2:FlxText;
+var scoreText, scoreText2:FlxText;
 var score:Dynamic = {value: 0, lerpValue: 0};
 var misses:Dynamic = {value: 0, lerpValue: 0};
 var accuracy:Dynamic = {value: 0, lerpValue: 0};
+
+var resetText:FlxText;
+var prevResetText:String = "RESETTING";
+var resetCover:FunkinSprite;
 
 //yolo
 var frontCam:FlxCamera;
@@ -79,6 +75,10 @@ var whiteCover:FunkinSprite;
 
 var varientQNA:FlxSpriteGroup;
 var waitingVariantResponse:Bool = false;
+
+var fadeTimer:Float = 0;
+var resetTimer:Float = 0;
+var isReset:Bool = false;
 
 using StringTools;
 
@@ -535,11 +535,91 @@ function create() {
     }
 
     frontPortrait.camera = frontCam;
+
+    resetCover = new FunkinSprite().loadGraphic(Paths.image('menus/freeplay/portrait_cover'));
+    resetCover.alpha = 0;
+    resetCover.antialiasing = true;
+    resetCover.scale.set(0.61, 0.61);
+    resetCover.updateHitbox();
+    resetCover.screenCenter();
+    resetCover.x = FlxG.width * 0.75 - resetCover.width / 2;
+    resetCover.y += 3;
+    resetCover.scrollFactor.set();
+    resetCover.camera = tvScreen;
+    add(resetCover);
+
+    resetText = textCrispy(new FlxText(bg.width * 0.4125, bg.height * 0.19, 0, "RESETTING", 32));
+    resetText.alpha = 0;
+	resetText.setFormat(Paths.font("DTM-Mono.ttf"), 21, FlxColor.WHITE, "left");
+    resetText.scrollFactor.set();
+    resetText.camera = tvScreen;
+    add(resetText);
 }
 
 var prevVarient:String = curVariant;
 var iTime:Float = 0;
 function update(elapsed:Float) {
+    fadeTimer += elapsed;
+    if (allowInput && fadeTimer >= 1) {
+        if (!isReset) {
+            resetText.alpha = lerp(resetCover.alpha, controls.RESET_HOLD ? 1 : 0, 0.25);
+            resetCover.alpha = lerp(resetCover.alpha, controls.RESET_HOLD ? 0.85 : 0, 0.15);
+            portraits[curSelected].alpha = lerp(portraits[curSelected].alpha, controls.RESET_HOLD ? (frontPortrait.visible ? 0 : 0.5) : 1, 0.15);
+            frontPortrait.alpha = lerp(frontPortrait.alpha, controls.RESET_HOLD ? 0 : 1, 0.15);
+
+            FlxG.sound.music.volume = 
+            bg.colorTransform.redMultiplier =
+            bg.colorTransform.greenMultiplier =
+            bg.colorTransform.blueMultiplier = lerp(bg.colorTransform.redMultiplier, controls.RESET_HOLD ? 0.65 : 1, 0.15);
+            FlxG.sound.music.pitch = 0.75 + (FlxG.sound.music.volume * 0.25);
+        } else {
+            FlxG.sound.music.pitch = lerp(FlxG.sound.music.pitch, 1, 0.15);
+            bg.colorTransform.redMultiplier =
+            bg.colorTransform.greenMultiplier =
+            bg.colorTransform.blueMultiplier = lerp(bg.colorTransform.redMultiplier, 1, 0.15);
+            frontPortrait.alpha = portraits[curSelected].alpha = lerp(portraits[curSelected].alpha, 1, 0.15);
+            resetCover.alpha = lerp(resetCover.alpha, 0, 0.15);
+        }
+
+        if (controls.RESET_R) {
+            resetText.text = "RESETTING";
+            resetTimer = 0;
+            isReset = false;
+        } else if (!isReset && controls.RESET_HOLD) {
+            
+            resetTimer += elapsed;
+            if (resetTimer > 2.5) {
+                resetText.text = "RESETTING";
+                resetText.alpha = 0;
+                isReset = true;
+                FlxG.sound.music.volume = 1;
+                resetTimer = 0;
+
+                if(variationTween != null) variationTween.cancel();
+                FunkinSave.highscores.remove(soft_getSongEntry(boxes[curSelected].song.name.toLowerCase(), "hard", variant, [], FunkinSave.getSongHighscore(boxes[curSelected].song.name, "hard", variant)));
+                FunkinSave.setSongHighscore(boxes[curSelected].song.name, "hard", variant, {
+                    score: 1,
+                    misses: 0,
+                    accuracy: 0,
+                    hits: [],
+                    date: ""
+                }, false);
+
+                updateScore();
+                //score.value = misses.value = accuracy.value = 0;
+
+            } else if (resetTimer > 1.9)
+                resetText.text = "RESETTING...";
+            else if (resetTimer > 1.15)
+                resetText.text = "RESETTING..";
+            else if (resetTimer > .5)
+                resetText.text = "RESETTING.";
+
+            if (prevResetText != (prevResetText = resetText.text) && resetText.text != "RESETTING")
+                FlxG.sound.play(Paths.sound("talk/default"));
+        }
+    }
+
     oldstatic.time += elapsed;
     tape_noise.time += elapsed;
     iTime += elapsed;
@@ -553,7 +633,7 @@ function update(elapsed:Float) {
         return;
     }
 
-    if(!waitingVariantResponse && allowInput) {
+    if(!waitingVariantResponse && allowInput && !controls.RESET_HOLD) {
         var change = ((controls.UP_P ? -1 : 0) + (controls.DOWN_P ? 1 : 0) - FlxG.mouse.wheel);
         if (change != 0) changeSelection(change);
 
@@ -667,7 +747,7 @@ function update(elapsed:Float) {
         }, true);
     }
 
-    if (!waitingVariantResponse && allowInput && (controls.ACCEPT || FlxG.mouse.justPressed)) {
+    if (!waitingVariantResponse && allowInput && !controls.RESET_HOLD && (controls.ACCEPT || FlxG.mouse.justPressed)) {
         allowInput = false;
         selectSong();
     }
@@ -687,7 +767,7 @@ function update(elapsed:Float) {
     }
         
     if(allowInput) {
-        scoreText.text = "Personal Best";
+        scoreText.text = CoolUtil.keyToString(Options.P1_RESET[0]).toLowerCase() + " - reset score       Personal Best";
         scoreText2.text = "Score: " + Math.round(score.lerpValue) + " * Misses: " + Math.round(misses.lerpValue) + " * Accuracy: " + FlxMath.roundDecimal(accuracy.lerpValue, 2) + "%";
         scoreText.x = FlxG.width - scoreText.width - 15;
         scoreText2.x = FlxG.width - scoreText2.width - 15;
@@ -843,7 +923,7 @@ function changeSelection(amt:Int, ?force:Bool = false) {
 
     for (i => p in portraits)
         p.alpha = curSelected == p.ID && hasSong(boxes[curSelected].song) ? 1 : 0.0001;
-    frontPortrait.alpha = boxes[curSelected].song.name.toLowerCase() == "yolo" && hasSong(boxes[curSelected].song);
+    frontPortrait.visible = boxes[curSelected].song.name.toLowerCase() == "yolo" && hasSong(boxes[curSelected].song);
 
     loadCD(boxes[curSelected].song.name.toLowerCase());
     seedeeznuts.visible = hasSong(boxes[curSelected].song);
@@ -917,6 +997,15 @@ function startLoremSelectionGlitch() {
 
 function selectSong() {
     if (!hasSong(boxes[curSelected].song)) return allowInput = true;
+    // putting back to normal incase you were resetting
+    FlxG.sound.music.pitch = 1;
+    bg.colorTransform.redMultiplier =
+    bg.colorTransform.greenMultiplier =
+    bg.colorTransform.blueMultiplier = 1;
+    portraits[curSelected].alpha = frontPortrait.alpha = bg.alpha = 1;
+    resetText.destroy();
+    resetCover.destroy();
+    
     if(FlxG.save.data.freeplayWarning) {
         FlxG.save.data.freeplayWarning = false;
         FlxG.save.data.freeplayWarningLock = true;

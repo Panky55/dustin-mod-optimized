@@ -39,6 +39,22 @@ static function playMusic(?song:String, ?volume:Float, ?fadeIn:Bool) {
     }
 }
 
+static function skipTween(tween:FlxTween, skip:Float) {
+    tween._secondsSinceStart = skip;
+    if (skip >= tween.duration + tween.startDelay) {
+        tween._secondsSinceStart = tween.duration + tween.startDelay;
+        tween.update(0);
+
+        if (tween.onComplete != null) tween.onComplete(tween);
+        tween.cancel();
+    }
+    else {
+        tween.update(0);
+    }
+}
+
+static function skipTweens(tweens:Array<FlxTween>, skip:Float) for (tween in tweens) skipTween(tween, skip);
+
 function postUpdate(elapsed) {
     for(func in forceUpdate) {
         func(elapsed);

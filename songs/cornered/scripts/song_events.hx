@@ -5,7 +5,7 @@ var beam;
 
 var maxTimeTween:FlxTween;
 
-public var finalHours:Bool = PlayState.variation == "final hours";
+var finalHours:Bool = PlayState.variation == "final hours";
 
 function postCreate() {
     blackOverlay = new FlxSprite();
@@ -169,13 +169,17 @@ function onEventCreation() {
         frontEmitter.maxLimit = 8;
     });
 
-    addStepEvent(finalHours ? [1980, 3054] : [1292, 2154], () -> {
+    addStepEvent(finalHours ? [1980, 3048] : [1292, 2153], () -> {
         stage.stageSprites["ATTACK"].alpha = 1;
         stage.stageSprites["ATTACK"].playAnim("appear");
     });
 
     addStepEvent(finalHours ? [1996, 3062] : [1304, 2162], () -> {
         stage.stageSprites["ATTACK"].playAnim("press",true);
+    });
+
+	addStepEvent(finalHours ? 2009 : 1317, () -> {
+        stage.stageSprites["ATTACK"].alpha = 0;
     });
 
     addStepEvent(finalHours ? 2270 : 1526, () -> {
@@ -227,8 +231,10 @@ function onEventCreation() {
         stage.stageSprites["cracks"].alpha = 0;
         stage.stageSprites["bones"].alpha = 0;
 
-        snow.call("enableSnow");
-        snow.set("isOn", true);
+        if(Options.gameplayShaders && FlxG.save.data.particles) {
+            snow.call("enableSnow");
+            snow.set("isOn", true);
+        }
 
         stage.stageSprites["bg_end"].alpha = 1;
         stage.stageSprites["ilumination_end"].alpha = 1;
@@ -271,9 +277,11 @@ function onEventCreation() {
         backEmitter.maxLimit = 3;
         frontEmitter.maxLimit = 5;
         frontEmitter.speed = backEmitter.speed = 0.45;
+		stage.stageSprites["ATTACK"].alpha = 0;
         if(!finalHours) {
             //trace('crash out');
-            snow.set("isOn", false);
+            if(Options.gameplayShaders && FlxG.save.data.particles)
+                snow.set("isOn", false);
             particleSprite.destroy();
             FlxG.camera.removeShader(snowShader2);
             //FlxG.camera.removeShader(snowShader);

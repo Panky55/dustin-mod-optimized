@@ -65,6 +65,7 @@ function postCreate() {
 
     ratio /= 360;  // before i forger  - Nex
 
+    player.ghostTapping = true;
 
 }
 function doAlphaTween() {
@@ -141,8 +142,8 @@ function stepHit(step:Int) {
         case 148: countdown(1);
         case 152: countdown(2);
         case 156: countdown(3);
-        case 292:
-            showTitleCard();
+        case 280: player.ghostTapping = Options.ghostTapping;
+        case 292: showTitleCard();
         case 1404:
             strumLines.members[2].characters[0].visible = true;
             bg_char.y =  bg_char.y + 600;

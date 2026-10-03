@@ -107,6 +107,8 @@ function postCreate() {
         params: [false, 0xFF000000, 1, 4, "linear", "In", "camHUD", "front"]
     });
 
+    player.ghostTapping = true;
+
     theEndText = new FlxText(0, 0, FlxG.width, "THE END");
     theEndText.setFormat(null, 100, 0xFFFF0000, "center");
     theEndText.screenCenter();
@@ -128,6 +130,7 @@ function stepHit(step:Int) {
         case 258:
             camGame.alpha = 1;
             stage.getSprite("YOUAREtitlecard").playAnim("introtitle", false);
+            player.ghostTapping = Options.ghostTapping;
 
         // PAPS PART
         case 768:

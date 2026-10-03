@@ -12,10 +12,13 @@ function changePause(info) {
 var target:Int = -1;
 
 function onCameraMove() {
-    if(target != (target = curCameraTarget) && curStep > 1024) {
+    if(target != (target = curCameraTarget) && curStep > 1024 && curStep < 2398) {
         if(curCameraTarget == 0)
             changePause(sans_pause);
         else if(curCameraTarget == 2)
             changePause(papyrus_pause);
     }
 }
+
+function stepHit(step:Int)
+    if (step == 2400) changePause(sans_pause); // focus on sans last
