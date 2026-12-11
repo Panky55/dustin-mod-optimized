@@ -18,6 +18,8 @@ public var dust:CustomShader;
 
 public var colorShader:CustomShader;
 
+var dustCameraPosition:Array<Float> = [0., 0.];
+
 var alteredColors:Bool = false;
 // inline function from flxcolor
 function boundChannel(Value:Int):Int
@@ -143,7 +145,7 @@ function postCreate() {
 
     dust = new CustomShader("dust");
     dust.cameraZoom = FlxG.camera.zoom; dust.flipY = true;
-    dust.cameraPosition = [FlxG.camera.scroll.x, FlxG.camera.scroll.y];
+    dust.cameraPosition = dustCameraPosition;
     dust.time = 0; dust.res = [FlxG.width, FlxG.height];
     dust.OPACITY = 1;
     dust.LAYERS = 10; dust.DEPTH = .9;
@@ -185,9 +187,12 @@ function update(elapsed:Float) {
         dust.time = tottalTimer*.7;
 
     }
-    dust.cameraZoom = FlxG.camera.zoom;
-    dust.cameraPosition = [FlxG.camera.scroll.x, FlxG.camera.scroll.y];
-    dust.Wzoom = Math.max(0.9, 1 / (Lib.application.window.width/FlxG.width));
+    if (Options.gameplayShaders && FlxG.save.data.particles) {
+        dust.cameraZoom = FlxG.camera.zoom;
+        dustCameraPosition[0] = FlxG.camera.scroll.x;
+        dustCameraPosition[1] = FlxG.camera.scroll.y;
+        dust.Wzoom = Math.max(0.9, 1 / (Lib.application.window.width/FlxG.width));
+    }
 
     // Sync Dad cool reflection
     if (dadClone != null) {

@@ -8,6 +8,7 @@ import funkin.backend.utils.FlxInterpolateColor;
 import flixel.text.FlxText.FlxTextBorderStyle;
 
 var papsBODY:Character;
+var noteDirectionNames:Array<String> = ['LEFT', 'DOWN', 'UP', 'RIGHT'];
 
 var dadBody:Dynamic = {
     circularMotion: false,
@@ -99,6 +100,7 @@ function doAlphaTween() {
 }
 
 var lock24FPS:Array<{sprite:FlxSprite, x:Float, y:Float, anim:String}> = [];
+var skipUiLayered:Bool = false;
 var dad24FPS:{x:Float, y:Float, anim:String} = null;
 var head24FPS:{x:Float, y:Float, anim:String} = null;
 public var __coolTimer:Float = 0;
@@ -129,11 +131,14 @@ function onEvent(_) {
 
 function update(elapsed:Float) {
     canSkip = inst.time < 32901;
-    if(canSkip && holdCircle.visible) {
-        remove(holdCircle, true);
-        insert(9999, holdCircle);
-        remove(skipText, true);
-        insert(9999, skipText);
+    if(canSkip && holdCircle != null && holdCircle.visible) {
+        if (!skipUiLayered) {
+            remove(holdCircle, true);
+            insert(9999, holdCircle);
+            remove(skipText, true);
+            insert(9999, skipText);
+            skipUiLayered = true;
+        }
         if (!FlxG.mouse.pressed && !FlxG.keys.pressed.SPACE) {  // i cant use accept cuz we dont have acept_hold, only in dev still sob  - Nex
             holdTime = 0;
             holdCircle.animation.stop();
@@ -164,6 +169,7 @@ function update(elapsed:Float) {
 
         holdCircle = null;
         skipText = null;
+        skipUiLayered = false;
     }
 
     __coolTimer += elapsed;
@@ -387,8 +393,7 @@ function createClones() {
 
 function onDadHit(note:Note):Void {
     if (papsBODY != null && papsBODY.visible == true) {
-        var dirNames = ['LEFT', 'DOWN', 'UP', 'RIGHT'];
-        var animName = 'sing' + dirNames[note.direction];
+        var animName = 'sing' + noteDirectionNames[note.direction];
         papsBODY.playAnim(animName, true);
     }
 }

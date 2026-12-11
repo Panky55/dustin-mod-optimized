@@ -11,6 +11,7 @@ var target:FlxSprite;
 var target_choice:FlxSprite;
 var target_text:FlxText;
 var assFramerate:Bool;
+var attackHealthObjects:Array<Dynamic> = [];
 
 public var flickerSprite:FlxSprite;
 public var warp:CustomShader;
@@ -18,6 +19,7 @@ public var chromWarp:CustomShader;
 public var impact:CustomShader;
 
 function postCreate() {
+    attackHealthObjects = [dustinHealthBG, dustinHealthBar, dustiniconP1, dustiniconP2];
     CameraUpscale.enable(camGame, 0.9);
 
     hurtColor = 0xFFFF0000;
@@ -124,7 +126,7 @@ function doAttack() {
     stealCamera = true;
 
     FlxTween.num(1, 0, (Conductor.stepCrochet / 1000) * 2, {ease: FlxEase.quadOut}, (v:Float) -> {
-        for (obj in [dustinHealthBG, dustinHealthBar, dustiniconP1, dustiniconP2]) obj.alpha = v;
+        for (obj in attackHealthObjects) obj.alpha = v;
     });
 
     camGame.followLerp = .06;
@@ -144,7 +146,7 @@ function endAttack() {
     camGame.followLerp = .04;
 
     FlxTween.num(0, 1, (Conductor.stepCrochet / 1000) * 4, {ease: FlxEase.quadOut}, (v:Float) -> {
-        for (obj in [dustinHealthBG, dustinHealthBar, dustiniconP1, dustiniconP2]) obj.alpha = v;
+        for (obj in attackHealthObjects) obj.alpha = v;
     });
     FlxG.camera.stopFX();
 
