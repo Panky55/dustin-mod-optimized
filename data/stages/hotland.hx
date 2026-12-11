@@ -17,8 +17,19 @@ public var flames:CustomShader;
 public var camCharacters:FlxCamera;
 public var mtt:Character;
 
+var characterCameras:Array<FlxCamera>;
+var heatData:Dynamic;
+var oldstaticData:Dynamic;
+var embersData:Dynamic;
+var embers2Data:Dynamic;
+var fogData:Dynamic;
+var waterData:Dynamic;
+var glitchingData:Dynamic;
+var flamesData:Dynamic;
+
 function create() {
     camCharacters = new FlxCamera(0, 0);
+    characterCameras = [camCharacters];
 
     for (cam in [camGame, camHUD, camHUD2]) FlxG.cameras.remove(cam, false);
     for (cam in [camGame, camCharacters, camHUD, camHUD2]) {cam.bgColor = 0x00000000; FlxG.cameras.add(cam, cam == camGame);}
@@ -58,12 +69,22 @@ function create() {
 
     water = new CustomShader("waterDistortion");
     water.strength = .0;
+    water.time = 0;
 
     glitching = new CustomShader("glitching2");
     glitching.time = 0; glitching.glitchAmount = 0;
 
     flames = new CustomShader("roaring_flame"); // flame on!!!! -lunar
     flames.time = 0; flames.intensitiy = 0; flames.zoom = 1;
+
+    heatData = heat.data;
+    oldstaticData = oldstatic.data;
+    embersData = embers.data;
+    embers2Data = embers2.data;
+    fogData = fogShader.data;
+    waterData = water.data;
+    glitchingData = glitching.data;
+    flamesData = flames.data;
 
     if (Options.gameplayShaders) {
         if (FlxG.save.data.particles) {
@@ -131,21 +152,23 @@ public var mttXOffset:Float = 0;
 public var mttYOffset:Float = 0;
 public var mttIdle:Bool = true;
 function update(elapsed:Float) {
-    heat?.time = (tottalTimer += elapsed);
-    embers?.time = tottalTimer;
-    embers2?.iTime = tottalTimer;
-    fogShader.time = tottalTimer;
-    oldstatic.time = tottalTimer;
-    water.time = tottalTimer;
-    glitching.time = tottalTimer;
-    flames.time = tottalTimer;
+    tottalTimer += elapsed;
+    heatData.time.value[0] = tottalTimer;
+    embersData.time.value[0] = tottalTimer;
+    embers2Data.iTime.value[0] = tottalTimer;
+    fogData.time.value[0] = tottalTimer;
+    oldstaticData.time.value[0] = tottalTimer;
+    waterData.time.value[0] = tottalTimer;
+    glitchingData.time.value[0] = tottalTimer;
+    flamesData.time.value[0] = tottalTimer;
 
-    embers2.SIZE_MOD = 1.4 / (Lib.application.window.width/FlxG.width);
-    flames.zoom = 1 / (Lib.application.window.width/FlxG.width);
-    embers.zoom = Math.max(.96, 1 / (Lib.application.window.width/FlxG.width));
+    embers2Data.SIZE_MOD.value[0] = 1.4 / (Lib.application.window.width/FlxG.width);
+    flamesData.zoom.value[0] = 1 / (Lib.application.window.width/FlxG.width);
+    embersData.zoom.value[0] = Math.max(.96, 1 / (Lib.application.window.width/FlxG.width));
 
-    fogShader.cameraZoom = FlxG.camera.zoom;
-    fogShader.cameraPosition = [FlxG.camera.scroll.x, FlxG.camera.scroll.y];
+    fogData.cameraZoom.value[0] = FlxG.camera.zoom;
+    fogData.cameraPosition.value[0] = FlxG.camera.scroll.x;
+    fogData.cameraPosition.value[1] = FlxG.camera.scroll.y;
 
     var anim = dad.getAnimName();
     if(_lastSANSanim != anim && (_lastSANSanim = anim) == "idle") sansShadow?.playAnim("idle", true, "DANCE");
@@ -153,7 +176,7 @@ function update(elapsed:Float) {
 
     for (strum in strumLines)
         for (char in strum.characters) {
-            if (char.curCharacter != "mtt") char.cameras = [camCharacters];
+            if (char.curCharacter != "mtt") char.cameras = characterCameras;
         }
 
     // make him move with animation so it doesnt have the fnf look

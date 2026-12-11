@@ -19,6 +19,13 @@ public var impact:CustomShader;
 public var bloom_new:CustomShader;
 public var screenVignette2:CustomShader;
 
+var characterCameras:Array<FlxCamera>;
+var shakeCameras:Array<FlxCamera>;
+var fogUniforms:Dynamic;
+var gradientUniforms:Dynamic;
+var waterTime:Array<Float>;
+var glitchTime:Array<Float>;
+
 function create() {
     bloom_new = new CustomShader("bloom_new");
     bloom_new.size = 10; bloom_new.brightness = 1.4;
@@ -47,6 +54,8 @@ function create() {
 
     camCharacters = new FlxCamera(0, 0);
     camForeground = new FlxCamera(0, 0);
+    characterCameras = [camCharacters];
+    shakeCameras = [camGame, camCharacters, camHUD, camHUD2];
 
     for (cam in [camGame, camHUD, camHUD2]) FlxG.cameras.remove(cam, false);
     for (cam in [camGame, camCharacters, camForeground, camHUD, camHUD2]) {cam.bgColor = 0x00000000; FlxG.cameras.add(cam, cam == camGame);}
@@ -60,7 +69,7 @@ function create() {
     chromWarp.distortion = .3;
 
     water = new CustomShader("waterDistortion");
-    water.strength = .0;
+    water.strength = .0; water.time = 0;
 
     impact = new CustomShader("impact_frames");
     impact.threshold = -1;
@@ -68,6 +77,11 @@ function create() {
 
     glitching = new CustomShader("glitching2");
     glitching.time = 0; glitching.glitchAmount = 0;
+
+    fogUniforms = fogShader.data;
+    gradientUniforms = gradientShader.data;
+    waterTime = water.data.time.value;
+    glitchTime = glitching.data.time.value;
 
 
     if (Options.gameplayShaders) {
@@ -132,27 +146,29 @@ public var monitorX:Float = 0;
 function update(elapsed:Float) {
     __timer += elapsed;
     if (!cancelCamMove) {
-        fogShader.time = __timer;
-        water.time = __timer;
-        glitching.time = __timer;
+        fogUniforms.time.value[0] = __timer;
+        waterTime[0] = __timer;
+        glitchTime[0] = __timer;
     }
 
     if (shaketime > 0) {
         var xMod:Float = FlxG.random.float(-1, 1);
         var yMod:Float = FlxG.random.float(-1, 1);
 
-        for (cam in [camGame, camCharacters, camHUD,camHUD2]) {
+        for (cam in shakeCameras) {
             cam.scroll.x += xMod; cam.scroll.y += yMod;
         }
 
         shaketime -= elapsed;
     }
 
-    fogShader.cameraZoom = FlxG.camera.zoom;
-    fogShader.cameraPosition = [FlxG.camera.scroll.x, FlxG.camera.scroll.y];
+    fogUniforms.cameraZoom.value[0] = FlxG.camera.zoom;
+    fogUniforms.cameraPosition.value[0] = FlxG.camera.scroll.x;
+    fogUniforms.cameraPosition.value[1] = FlxG.camera.scroll.y;
 
-    gradientShader.cameraZoom = FlxG.camera.zoom;
-    gradientShader.cameraPosition = [FlxG.camera.scroll.x, FlxG.camera.scroll.y];
+    gradientUniforms.cameraZoom.value[0] = FlxG.camera.zoom;
+    gradientUniforms.cameraPosition.value[0] = FlxG.camera.scroll.x;
+    gradientUniforms.cameraPosition.value[1] = FlxG.camera.scroll.y;
 
     gf.x = 1397 + Math.sin(__timer)*24;
     gf.y = 850 + (Math.sin(__timer*2)/2)*(12);
@@ -161,11 +177,13 @@ function update(elapsed:Float) {
 
     for (strum in strumLines)
         for (char in strum.characters)
-            char.cameras = [camCharacters];
+            char.cameras = characterCameras;
 }
 
-function postUpdate(elapsed)
-    DustinUtil.copyCameras(FlxG.camera, [camCharacters, camForeground]);
+function postUpdate(elapsed) {
+    DustinUtil.copyCamera(FlxG.camera, camCharacters);
+    DustinUtil.copyCamera(FlxG.camera, camForeground);
+}
 
 public var cancelCamMove:Bool = false;
 function onCameraMove(camMoveEvent) {

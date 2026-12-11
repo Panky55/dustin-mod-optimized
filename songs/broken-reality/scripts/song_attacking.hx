@@ -1,6 +1,7 @@
 //
 import funkin.editors.charter.Charter;
 import funkin.backend.system.framerate.Framerate;
+import funkin.backend.utils.CameraUpscale;
 
 import flixel.text.FlxTextBorderStyle;
 import flixel.effects.FlxFlicker;
@@ -17,6 +18,8 @@ public var chromWarp:CustomShader;
 public var impact:CustomShader;
 
 function postCreate() {
+    CameraUpscale.enable(camGame, 0.9);
+
     hurtColor = 0xFFFF0000;
     if (Options.gameplayShaders) dustiniconP1.shader.color = [1., 0., 0.];
 
@@ -387,8 +390,13 @@ function changeAttackerSpeed(salpha:String) {
 }
 
 function onSongEnd() {
+    CameraUpscale.disable(camGame);
     if (PlayState.isStoryMode) {
         if (didDamage) PlayState.storyPlaylist.remove("you-are");
         else PlayState.storyPlaylist.remove("the-uprising");
     }
+}
+
+function destroy() {
+    CameraUpscale.disable(camGame);
 }

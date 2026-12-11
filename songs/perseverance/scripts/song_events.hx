@@ -1,4 +1,5 @@
 // NEW
+importScript("data/scripts/inactive-shader-filters");
 import flixel.effects.FlxFlicker;
 
 var flickerSprite:FunkinSprite;
@@ -82,7 +83,7 @@ var time:Float = 0;
 function update(elapsed:Float) {
 
     time += elapsed;
-    oldstatic?.time = time;
+    if (oldstatic != null) oldstatic.data.time.value[0] = time;
 
     for (i => strumLine in strumLines.members) {
         for (k=>s in strumLine.members) {

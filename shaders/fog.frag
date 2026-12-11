@@ -63,6 +63,15 @@ void main()
     ndc /= cameraZoom;
     vec2 zoomedScreenCoord = (ndc + 1.0) * 0.5 * res;
     vec2 worldCoord = zoomedScreenCoord + cameraPosition;
+
+    // Neither fog band affects this pixel. Avoid both noise evaluations while
+    // keeping the original calculations and inclusive edges inside the bands.
+    bool inFog = worldCoord.y <= applyY && worldCoord.y >= applyY - applyRange;
+    bool inFeather = worldCoord.y <= applyY+FEATHER && worldCoord.y >= applyY;
+    if (!inFog && !inFeather) {
+        gl_FragColor = col;
+        return;
+    }
     
     vec2 st = worldCoord.xy / res.xy;
     st *= res.xy / res.y;    
@@ -71,7 +80,7 @@ void main()
     vec2 motion = vec2(fractal_brownian_motion(pos + vec2(time * -0.2, time * -0.2)));
     float fogAmount = fractal_brownian_motion(pos + motion) * INTENSITY;
     
-    if (worldCoord.y <= applyY && worldCoord.y >= applyY - applyRange) {
+    if (inFog) {
         float dist = applyY - worldCoord.y;
         float gradient = 1.0 - (dist / applyRange);
         
@@ -83,7 +92,7 @@ void main()
 		    col.a = brightness(effect);
     }
 
-    if (worldCoord.y <= applyY+FEATHER && worldCoord.y >= applyY) {
+    if (inFeather) {
         float dist = (applyY+FEATHER) - worldCoord.y;
         float gradient = (dist / FEATHER);
 

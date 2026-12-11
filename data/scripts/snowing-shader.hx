@@ -8,6 +8,7 @@ public var snowScript:TemplateClass = scriptObject(__script__);
 
 var initIndex:Int = null;
 var snowRect:Array<Float> = [1000, 1220, 1500, 100];
+var snowUniforms:Array<Dynamic> = [];
 
 function create() {
     for (i in 0...2) {
@@ -21,6 +22,7 @@ function create() {
         newShader.snowMeltRect = snowRect; 
         newShader.snowMelts = true; newShader.pixely = false;
         newShader.BRIGHT = 1;
+        snowUniforms.push(newShader.data);
 
         if (i == 0) snowShader = newShader;
         else snowShader2 = newShader;
@@ -41,10 +43,10 @@ public var snowSpeed:Float = 1;
 var tottalTimer:Float = FlxG.random.float(100, 1000);
 function update(elapsed:Float) {
     tottalTimer += elapsed*snowSpeed;
-    for (shader in [snowShader, snowShader2]) {
-        shader.time = tottalTimer*3;
-
-        shader.cameraZoom = FlxG.camera.zoom;
-        shader.cameraPosition = [FlxG.camera.scroll.x, FlxG.camera.scroll.y];
+    for (uniforms in snowUniforms) {
+        uniforms.time.value[0] = tottalTimer*3;
+        uniforms.cameraZoom.value[0] = FlxG.camera.zoom;
+        uniforms.cameraPosition.value[0] = FlxG.camera.scroll.x;
+        uniforms.cameraPosition.value[1] = FlxG.camera.scroll.y;
     }
 }

@@ -1,6 +1,8 @@
 //
+importScript("data/scripts/inactive-shader-filters");
 import flixel.effects.FlxFlicker;
 import flixel.addons.effects.FlxTrail;
+import funkin.backend.utils.CameraUpscale;
 
 var flickerSprite:FlxSprite;
 var warp:CustomShader;
@@ -11,10 +13,15 @@ var tape_noise:CustomShader;
 public var lightShader:CustomShader;
 var disableTrail:Bool = false;
 var mttTrail:FlxTrail;
+var heathudData:Dynamic;
+var tapeNoiseData:Dynamic;
+var wiData:Dynamic;
 
 var normalStrumPoses:Array<Array<Array<Int>>> = [];
 var arrowSine:Bool = false;
 function create() {
+    for (cam in [FlxG.camera, camCharacters]) CameraUpscale.enable(cam, 0.9);
+
     warp = new CustomShader("warp");
     warp.distortion = 0;
 
@@ -40,6 +47,10 @@ function create() {
 
     lightShader = new CustomShader("heatlight");
     lightShader.threshold = .14;
+
+    heathudData = heathud.data;
+    tapeNoiseData = tape_noise.data;
+    wiData = wi.data;
 
     if (Options.gameplayShaders) {
         if (FlxG.save.data.warp) {
@@ -72,6 +83,10 @@ function create() {
     mttTrail.visible = false;
     mttTrail.color = 0xFFFBB8FF;
     insert(members.indexOf(mtt), mttTrail);
+}
+
+function destroy() {
+    CameraUpscale.disableAll([FlxG.camera, camCharacters]);
 }
 
 function postCreate() {
@@ -337,13 +352,15 @@ public var shaketime:Float = 0;
 public var __coolTimer:Float = 0;
 function update(elapsed:Float) {
     __coolTimer += elapsed;
-    heathud.time = __coolTimer;
-    tape_noise.time = __coolTimer;
-    wi.iTime = Math.floor(__coolTimer*40)/40;
+    heathudData.time.value[0] = __coolTimer;
+    tapeNoiseData.time.value[0] = __coolTimer;
+    wiData.iTime.value[0] = Math.floor(__coolTimer*40)/40;
     
-    for (i=>trail in mttTrail.members) {
-        var scale = FlxMath.bound(1 + (.11 * FlxMath.fastSin(__coolTimer + (i * FlxG.random.float((Conductor.stepCrochet / 1000) * 0.5, (Conductor.stepCrochet / 1000) * 1.2)))), 0.9, 999);
-        trail.scale.set(scale, scale);
+    if (mttTrail.visible) {
+        for (i=>trail in mttTrail.members) {
+            var scale = FlxMath.bound(1 + (.11 * FlxMath.fastSin(__coolTimer + (i * FlxG.random.float((Conductor.stepCrochet / 1000) * 0.5, (Conductor.stepCrochet / 1000) * 1.2)))), 0.9, 999);
+            trail.scale.set(scale, scale);
+        }
     }
 
     if (shaketime > 0) {
